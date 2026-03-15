@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Complet des Inputs - Pine Script v6 Orchestrator</title>
+    <style>
+        @media print {
+            @page {
+                margin: 2cm;
+                size: A4;
+            }
+            body {
+                font-size: 10pt;
+            }
+            h1 {
+                page-break-before: always;
+            }
+            h1:first-of-type {
+                page-break-before: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+            pre {
+                page-break-inside: avoid;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin: 30px 0 20px 0;
+            font-size: 28px;
+        }
+
+        h1:first-of-type {
+            margin-top: 0;
+            text-align: center;
+            border-bottom: 4px solid #2c3e50;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-size: 22px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #546e7a;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+
+        h4 {
+            color: #607d8b;
+            margin: 15px 0 8px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        ul, ol {
+            margin: 10px 0 10px 25px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        code {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            color: #d63384;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0 30px 0;
+        }
+
+        .toc h2 {
+            border: none;
+            margin-top: 0;
+            padding-left: 0;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .badge.optional {
+            background: #95a5a6;
+        }
+
+        .badge.auto {
+            background: #27ae60;
+        }
+
+        .example-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .workflow {
+            background: #f5f5f5;
+            border: 2px solid #607d8b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Guide Complet des Inputs<br>Pine Script v6 Orchestrator</h1>
+
+<div class="toc">
+    <h2>Table des Matières</h2>
+    <ol>
+        <li><a href="#inputs-disponibles">Inputs Disponibles</a></li>
+        <li><a href="#slash-command">Slash Command</a></li>
+        <li><a href="#description-textuelle">Description Textuelle</a></li>
+        <li><a href="#screenshot">Screenshot</a></li>
+        <li><a href="#configuration-orchestrateur">Configuration Orchestrateur</a></li>
+        <li><a href="#variables-contextuelles">Variables Contextuelles</a></li>
+        <li><a href="#patterns-description">Patterns de Description</a></li>
+        <li><a href="#inputs-skills">Inputs pour Skills</a></li>
+        <li><a href="#mots-cles">Mots-Clés Détectés</a></li>
+        <li><a href="#exemples-complets">Exemples Complets</a></li>
+    </ol>
+</div>
+
+<hr>
+
+<h2 id="inputs-disponibles">1. Inputs Disponibles</h2>
+
+<p>L'orchestrateur Pine Script v6 accepte plusieurs types d'inputs pour créer des indicateurs personnalisés automatiquement.</p>
+
+<hr>
+
+<h2 id="slash-command">2. Slash Command: <code>/create-from-description</code></h2>
+
+<h3>Arguments</h3>
+
+<h4>args.description <span class="badge">REQUIS</span></h4>
+<ul>
+    <li>Description textuelle de l'indicateur à créer</li>
+    <li>Peut inclure: type, paramètres, couleurs, lignes, alertes</li>
+</ul>
+
+<h4>args.screenshot <span class="badge optional">OPTIONNEL</span></h4>
+<ul>
+    <li>Chemin vers un fichier image (PNG, JPG)</li>
+    <li>Utilisé pour extraire paramètres visuels additionnels</li>
+</ul>
+
+<h3>Exemples d'Utilisation</h3>
+
+<pre><code># Simple
+/create-from-description "RSI 14 avec overbought 70 rouge et oversold 30 vert"
+
+# Avec screenshot
+/create-from-description "MACD avec histogram coloré" ~/screenshot.png
+
+# Complexe
+/create-from-description "Indicateur composite RSI+Stochastic+Volume avec scoring 0-100"</code></pre>
+
+<hr>
+
+<h2 id="description-textuelle">3. Description Textuelle - Éléments Détectables</h2>
+
+<h3>Type d'Indicateur</h3>
+<ul>
+    <li>RSI, MACD, Stochastic, Bollinger Bands</li>
+    <li>Moving Averages (SMA, EMA, WMA)</li>
+    <li>Volume indicators</li>
+    <li>Custom composite</li>
+</ul>
+
+<h3>Paramètres Numériques</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Exemple</th>
+            <th>Détection</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Périodes</strong></td>
+            <td>"RSI <strong>14</strong>"</td>
+            <td>Nombre après nom indicateur</td>
+        </tr>
+        <tr>
+            <td><strong>Seuils</strong></td>
+            <td>"overbought à <strong>70</strong>"</td>
+            <td>Nombres avec mots-clés</td>
+        </tr>
+        <tr>
+            <td><strong>Niveaux</strong></td>
+            <td>"zone <strong>20-80</strong>"</td>
+            <td>Ranges numériques</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Éléments Visuels</h3>
+
+<h4>Couleurs</h4>
+<ul>
+    <li><strong>Noms:</strong> "rouge", "vert", "bleu", "orange"</li>
+    <li><strong>Pine Script:</strong> "color.red", "color.green"</li>
+    <li><strong>RGB/Hex:</strong> "#FF0000", "rgb(255,0,0)"</li>
+    <li><strong>Transparence:</strong> "rouge avec 80% transparence"</li>
+</ul>
+
+<h4>Lignes</h4>
+<ul>
+    <li>"ligne épaisse" → linewidth=2</li>
+    <li>"ligne fine" → linewidth=1</li>
+    <li>"ligne pointillée" → style=line.style_dashed</li>
+    <li>"ligne continue" → style=line.style_solid</li>
+</ul>
+
+<h4>Shapes</h4>
+<ul>
+    <li>"triangles sur croisements"</li>
+    <li>"cercles aux sommets"</li>
+    <li>"croix aux divergences"</li>
+</ul>
+
+<h4>Labels & Background</h4>
+<ul>
+    <li>"labels avec valeur"</li>
+    <li>"background coloré"</li>
+    <li>"fond vert si bullish, rouge si bearish"</li>
+</ul>
+
+<h4>Dashboard/Table</h4>
+<ul>
+    <li>"table affichant scores"</li>
+    <li>"dashboard avec 3 colonnes"</li>
+</ul>
+
+<h3>Conditions et Logique</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Exemples</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Croisements</strong></td>
+            <td>"croisement RSI et niveau 50"<br>"crossover EMA 20/50"</td>
+        </tr>
+        <tr>
+            <td><strong>Divergences</strong></td>
+            <td>"divergences bullish/bearish"<br>"détection de divergences RSI"</td>
+        </tr>
+        <tr>
+            <td><strong>Alertes</strong></td>
+            <td>"alerte sur croisement"<br>"notification quand RSI > 70"</td>
+        </tr>
+        <tr>
+            <td><strong>Multi-timeframe</strong></td>
+            <td>"RSI sur 3 timeframes (5m, 15m, 1h)"<br>"compare daily et weekly"</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h2 id="screenshot">4. Screenshot - Informations Extractibles</h2>
+
+<div class="info-box">
+    <strong>Si vous fournissez un screenshot, l'orchestrateur analyse:</strong>
+</div>
+
+<h3>Paramètres Visibles</h3>
+<ul>
+    <li>Valeurs dans les inputs TradingView</li>
+    <li>Périodes affichées</li>
+    <li>Seuils numériques</li>
+</ul>
+
+<h3>Couleurs Exactes</h3>
+<ul>
+    <li>Couleur des lignes principales</li>
+    <li>Couleur des niveaux</li>
+    <li>Background colors</li>
+    <li>Histogram colors</li>
+</ul>
+
+<h3>Styles Graphiques</h3>
+<ul>
+    <li>Épaisseur des lignes (thin/thick)</li>
+    <li>Style (solid/dashed/dotted)</li>
+    <li>Positions des éléments</li>
+</ul>
+
+<h3>Disposition</h3>
+<ul>
+    <li>Overlay=true/false</li>
+    <li>Position des labels</li>
+    <li>Structure du dashboard</li>
+</ul>
+
+<hr>
+
+<h2 id="configuration-orchestrateur">5. Configuration de l'Orchestrateur</h2>
+
+<h3>Dans <code>.claude/agents/indicator-orchestrator.md</code></h3>
+
+<pre><code>max_iterations: 10
+  # Nombre max de boucles avant arrêt
+  # Modifiable: 5 (rapide) à 20 (très approfondi)
+
+tools:
+  - Read: Lecture de fichiers
+  - Skill: Invocation de skills
+  # Ajoutez d'autres tools si nécessaire</code></pre>
+
+<h3>Dans <code>.claude/commands/create-from-description.md</code></h3>
+
+<pre><code>Reporting Verbosity:
+  # Ligne 59-64: Format de progression
+  # Modifiable pour plus/moins de détails
+
+Exemples d'Usage:
+  # Ligne 94-108: Templates d'exemples
+  # Ajoutez vos propres templates</code></pre>
+
+<hr>
+
+<h2 id="variables-contextuelles">6. Variables Contextuelles Automatiques</h2>
+
+<p>L'orchestrateur capture automatiquement:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Variable</th>
+            <th>Contenu</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>userInput</code></td>
+            <td>description, screenshot</td>
+        </tr>
+        <tr>
+            <td><code>requirements</code></td>
+            <td>type, parameters, visual, alerts</td>
+        </tr>
+        <tr>
+            <td><code>functions</code></td>
+            <td>technical, display, helpers</td>
+        </tr>
+        <tr>
+            <td><code>code</code></td>
+            <td>version, lines, state</td>
+        </tr>
+        <tr>
+            <td><code>testResults</code></td>
+            <td>compilationErrors, displayIssues, logicWarnings</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h2 id="patterns-description">7. Patterns de Description Recommandés</h2>
+
+<h3>Template Simple</h3>
+<pre><code>[TYPE] [PÉRIODES] avec [NIVEAUX/SEUILS], [COULEURS], [ÉLÉMENTS VISUELS]</code></pre>
+
+<div class="example-box">
+    <strong>Exemple:</strong><br>
+    RSI 14 avec overbought 70 rouge et oversold 30 vert, background coloré
+</div>
+
+<h3>Template Intermédiaire</h3>
+<pre><code>[TYPE] [PÉRIODES]. [VISUALISATION]. [CONDITIONS]. [ALERTES]</code></pre>
+
+<div class="example-box">
+    <strong>Exemple:</strong><br>
+    MACD 12,26,9. Histogram vert si positif, rouge si négatif. Labels sur divergences. Alertes croisements
+</div>
+
+<h3>Template Avancé</h3>
+<pre><code>[INDICATEUR COMPOSITE]: [COMPOSANTS]. [SCORING/DASHBOARD].
+[VISUALISATION]. [CONDITIONS COMPLEXES]</code></pre>
+
+<div class="example-box">
+    <strong>Exemple:</strong><br>
+    Indicateur composite: RSI(14) + Stochastic(14,3,3) + ADX(14). Score 0-100 dans dashboard. Background coloré selon force. Alertes sur score extrêmes
+</div>
+
+<hr>
+
+<h2 id="inputs-skills">8. Inputs pour Skills Individuels</h2>
+
+<h3><code>pinescript-docs</code></h3>
+<ul>
+    <li><strong>action:</strong> "find_functions", "find_alternatives", "explain_concept"</li>
+    <li><strong>requirements:</strong> Query de recherche ou dict de besoins</li>
+    <li><strong>conflict:</strong> Description du conflit détecté</li>
+</ul>
+
+<h3><code>pinescript-indicator</code></h3>
+<ul>
+    <li><strong>requirements:</strong> Dict extrait en phase EXTRACTION</li>
+    <li><strong>functions:</strong> Liste de fonctions recommandées</li>
+    <li><strong>context:</strong> Informations additionnelles (optionnel)</li>
+</ul>
+
+<h3><code>pinescript-debug</code></h3>
+<ul>
+    <li><strong>code:</strong> Code à déboguer</li>
+    <li><strong>errors:</strong> Liste d'erreurs de compilation</li>
+    <li><strong>action:</strong> "fix_compilation", "fix_logic"</li>
+</ul>
+
+<h3><code>pinescript-visual</code></h3>
+<ul>
+    <li><strong>code:</strong> Code à corriger visuellement</li>
+    <li><strong>issues:</strong> Liste de problèmes d'affichage</li>
+    <li><strong>action:</strong> "fix_display", "optimize_colors"</li>
+</ul>
+
+<hr>
+
+<h2 id="mots-cles">9. Mots-Clés Détectés Automatiquement</h2>
+
+<h3>Indicateurs Techniques</h3>
+<p>RSI, MACD, Stochastic, Bollinger Bands, EMA, SMA, WMA, ATR, ADX, CCI, OBV, Volume, VWAP, Pivot Points, Ichimoku, Fibonacci, Parabolic SAR</p>
+
+<h3>Actions Visuelles</h3>
+<p>plot, ligne, courbe, histogram, bar, shape, label, étiquette, table, dashboard, background, fond, couleur, épaisseur, pointillé, continu</p>
+
+<h3>Conditions</h3>
+<p>croisement, crossover, divergence, signal, alerte, notification, condition, si, quand, trigger, bullish, bearish, hausse, baisse</p>
+
+<h3>Niveaux</h3>
+<p>overbought, oversold, surachat, survente, niveau, seuil, zone, range, limite</p>
+
+<hr>
+
+<h2 id="exemples-complets">10. Exemples Complets</h2>
+
+<h3>Exemple 1: RSI Simple</h3>
+<pre><code>/create-from-description "RSI période 14 avec overbought à 70
+(ligne rouge) et oversold à 30 (ligne verte), background coloré"</code></pre>
+
+<p><strong>L'orchestrateur va:</strong></p>
+<ol>
+    <li>Extraire: RSI(14), niveaux 70/30, couleurs rouge/vert, background</li>
+    <li>Chercher fonctions: ta.rsi(), hline(), bgcolor()</li>
+    <li>Générer code initial</li>
+    <li>Détecter: hline() ne supporte pas linewidth</li>
+    <li>Corriger: Utiliser line.new() à la place</li>
+    <li>Tester: Vérifier compilation et affichage</li>
+    <li>Finaliser: Code prêt!</li>
+</ol>
+
+<h3>Exemple 2: MACD Complexe</h3>
+<pre><code>/create-from-description "MACD avec périodes 12,26,9. Histogram coloré
+(vert positif, rouge négatif). Labels sur divergences bullish/bearish.
+Alertes sur croisements"</code></pre>
+
+<h3>Exemple 3: SuperTrend Multi-Timeframe</h3>
+<pre><code>/create-from-description "
+Indicateur SuperTrend Multi-Timeframe:
+
+Composants:
+- SuperTrend sur 3 timeframes (5m, 15m, 1h)
+- Périodes: 10, 3 (multiplier)
+
+Visualisation:
+- Ligne principale épaisse (2px)
+- Vert si bullish, rouge si bearish
+- Pointillés pour timeframes secondaires
+- Background vert léger si 3 timeframes alignés bullish
+- Background rouge léger si 3 timeframes alignés bearish
+
+Dashboard:
+- Table 3x3 en haut à droite
+- Affiche valeur SuperTrend par timeframe
+- Couleur des cellules selon tendance
+
+Alertes:
+- Changement de tendance sur 1h
+- Alignement des 3 timeframes
+
+Paramètres configurables:
+- Périodes (défaut 10)
+- Multiplier (défaut 3)
+- Timeframes (5m, 15m, 1h)
+" ~/supertrend_example.png</code></pre>
+
+<hr>
+
+<h2>Tableau Récapitulatif</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Input</th>
+            <th>Type</th>
+            <th>Requis</th>
+            <th>Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>description</code></td>
+            <td>string</td>
+            <td>✅</td>
+            <td>Description textuelle complète</td>
+        </tr>
+        <tr>
+            <td><code>screenshot</code></td>
+            <td>filepath</td>
+            <td>❌</td>
+            <td>Chemin vers image de référence</td>
+        </tr>
+        <tr>
+            <td>Type indicateur</td>
+            <td>keyword</td>
+            <td>Auto</td>
+            <td>RSI, MACD, custom, etc.</td>
+        </tr>
+        <tr>
+            <td>Paramètres numériques</td>
+            <td>numbers</td>
+            <td>Auto</td>
+            <td>Périodes, seuils, niveaux</td>
+        </tr>
+        <tr>
+            <td>Couleurs</td>
+            <td>keywords/hex</td>
+            <td>Auto</td>
+            <td>rouge, #FF0000, color.red</td>
+        </tr>
+        <tr>
+            <td>Styles visuels</td>
+            <td>keywords</td>
+            <td>Auto</td>
+            <td>épaisse, pointillée, etc.</td>
+        </tr>
+        <tr>
+            <td>Conditions</td>
+            <td>keywords</td>
+            <td>Auto</td>
+            <td>croisement, divergence, etc.</td>
+        </tr>
+        <tr>
+            <td>Alertes</td>
+            <td>keywords</td>
+            <td>Auto</td>
+            <td>alerte, notification, etc.</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h2>Workflow Automatique</h2>
+
+<div class="workflow">
+1. EXTRACTION
+   └─> Analyse la description
+   └─> Extrait paramètres
+
+2. DOCUMENTATION_SEARCH
+   └─> Invoke: pinescript-docs
+   └─> Trouve fonctions appropriées
+
+3. CODE_GENERATION
+   └─> Invoke: pinescript-indicator
+   └─> Génère code initial
+
+4. CONFLICT_RESOLUTION (si conflit détecté)
+   └─> HOOK activé!
+   └─> Invoke: pinescript-docs
+   └─> Trouve alternatives
+   └─> Retour à CODE_GENERATION
+
+5. TESTING
+   └─> Simule test TradingView
+   └─> Vérifie compilation + affichage
+
+6. DEBUG_COMPILATION (si erreur)
+   └─> HOOK activé!
+   └─> Invoke: pinescript-debug
+   └─> Corrige erreurs
+   └─> Retour à TESTING
+
+7. DEBUG_VISUAL (si problème affichage)
+   └─> HOOK activé!
+   └─> Invoke: pinescript-visual
+   └─> Corrige couleurs/lignes
+   └─> Retour à TESTING
+
+8. FINALIZATION
+   └─> Code final validé
+   └─> Documentation générée
+   ✅ TERMINÉ!
+</div>
+
+<hr>
+
+<h2>Hooks Automatiques</h2>
+
+<h3>Hook 1: Détection de Conflits de Fonctions</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Problème</th>
+            <th>Détection</th>
+            <th>Solution</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>hline()</code> sans thickness</td>
+            <td>Analyse paramètres</td>
+            <td>Utilise <code>line.new()</code></td>
+        </tr>
+        <tr>
+            <td><code>security()</code> déprécié</td>
+            <td>Check v6 compliance</td>
+            <td>Utilise <code>request.security()</code></td>
+        </tr>
+        <tr>
+            <td>Series string dans title</td>
+            <td>Type checking</td>
+            <td>Utilise simple string</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Hook 2: Détection d'Erreurs de Compilation</h3>
+<ul>
+    <li>Variables non déclarées</li>
+    <li>Types incompatibles</li>
+    <li>Syntaxe incorrecte</li>
+    <li>Fonctions obsolètes</li>
+</ul>
+
+<h3>Hook 3: Détection de Problèmes d'Affichage</h3>
+<ul>
+    <li>Couleurs incorrectes</li>
+    <li>Épaisseurs manquantes</li>
+    <li>Overlay incorrect</li>
+    <li>Positions de labels</li>
+</ul>
+
+<hr>
+
+<h2>Conseils d'Utilisation</h2>
+
+<div class="info-box">
+    <h3>Pour Meilleurs Résultats</h3>
+    <ol>
+        <li><strong>Soyez précis</strong> dans vos descriptions</li>
+        <li><strong>Incluez les valeurs numériques</strong> (périodes, seuils)</li>
+        <li><strong>Spécifiez les couleurs</strong> souhaitées</li>
+        <li><strong>Décrivez la logique</strong> (conditions, alertes)</li>
+        <li><strong>Utilisez des screenshots</strong> pour référence visuelle</li>
+    </ol>
+</div>
+
+<div class="warning-box">
+    <h3>Évitez</h3>
+    <ol>
+        <li>Descriptions trop vagues ("un bon indicateur")</li>
+        <li>Contradictions ("overlay et non-overlay")</li>
+        <li>Fonctionnalités impossibles ("prédire le futur")</li>
+        <li>Trop de complexité en une fois (divisez en étapes)</li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="footer">
+    <p><strong>Version:</strong> 1.0.0 | <strong>Date:</strong> 2025-12-17</p>
+    <p><strong>Créé avec:</strong> Claude Agent SDK</p>
+    <p><em>Ce guide vous permet de configurer vos prompts pour créer des indicateurs Pine Script v6 parfaitement adaptés à vos besoins via l'orchestrateur intelligent.</em></p>
+</div>
+
+</body>
+</html>

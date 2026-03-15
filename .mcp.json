@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pinescript-v6": {
+      "command": "node",
+      "args": [
+        "C:/Users/camil/Dev/pinescript-workspace/pinescriptv6-mcp/build/index.js"
+      ],
+      "env": {
+        "DOCS_PATH": "C:/Users/camil/Dev/pinescript-workspace"
+      }
+    }
+  }
+}

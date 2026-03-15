@@ -1,0 +1,86 @@
+{
+  "name": "pinescript-v6-expert",
+  "version": "1.0.0",
+  "description": "Expert Pine Script v6 pour TradingView - Création d'indicateurs intelligente avec orchestration automatique",
+  "author": "kam1-ui",
+  "homepage": "https://github.com/kam1-ui/pinescriptv6-main",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kam1-ui/pinescriptv6-main.git"
+  },
+  "license": "MIT",
+
+  "skills": [
+    {
+      "name": "pinescript-extraction",
+      "description": "Extrait et enrichit inputs depuis screenshots et descriptions pour indicateurs Pine Script",
+      "path": ".claude/skills/pinescript-extraction.md"
+    },
+    {
+      "name": "pinescript-indicator",
+      "description": "Crée des indicateurs techniques Pine Script v6",
+      "path": ".claude/skills/pinescript-indicator.md"
+    },
+    {
+      "name": "pinescript-strategy",
+      "description": "Crée des stratégies de trading backtestables",
+      "path": ".claude/skills/pinescript-strategy.md"
+    },
+    {
+      "name": "pinescript-visual",
+      "description": "Améliore les visualisations et dashboards",
+      "path": ".claude/skills/pinescript-visual.md"
+    },
+    {
+      "name": "pinescript-debug",
+      "description": "Debug et optimise le code Pine Script",
+      "path": ".claude/skills/pinescript-debug.md"
+    },
+    {
+      "name": "pinescript-docs",
+      "description": "Recherche dans la documentation Pine Script v6",
+      "path": ".claude/skills/pinescript-docs.md"
+    }
+  ],
+
+  "agents": [
+    {
+      "name": "indicator-orchestrator",
+      "description": "Orchestrateur intelligent qui crée des indicateurs complets avec validation automatique",
+      "path": ".claude/agents/indicator-orchestrator.md"
+    }
+  ],
+
+  "commands": [
+    {
+      "name": "extract-inputs",
+      "description": "Extrait inputs structurés depuis description/screenshot",
+      "path": ".claude/commands/extract-inputs.md"
+    },
+    {
+      "name": "create-indicator",
+      "description": "Crée indicateur Pine Script depuis inputs JSON validés",
+      "path": ".claude/commands/create-indicator.md"
+    },
+    {
+      "name": "create-from-description",
+      "description": "[LEGACY] Raccourci extraction + création automatique",
+      "path": ".claude/commands/create-from-description.md"
+    }
+  ],
+
+  "mcpServers": {
+    "pinescript-v6": {
+      "command": "node",
+      "args": ["{{plugin_dir}}/pinescriptv6-mcp/build/index.js"],
+      "env": {
+        "DOCS_PATH": "{{plugin_dir}}"
+      }
+    }
+  },
+
+  "settings": {
+    "autoActivate": true,
+    "requiredVersion": ">=1.0.0"
+  }
+}
